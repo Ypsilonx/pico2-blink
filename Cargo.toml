@@ -2,6 +2,11 @@
 name = "pico2-blink"
 version = "0.1.0"
 edition = "2021"
+description = "Blink example for Raspberry Pi Pico 2 (RP2350) using Embassy async framework"
+license = "MIT"
+repository = "https://github.com/Ypsilonx/pico2-blink"
+keywords = ["rp2350", "pico2", "embassy", "embedded", "no-std"]
+categories = ["embedded", "no-std"]
 
 [dependencies]
 # Ořezáno POUZE na existující vlastnosti z chybového výpisu

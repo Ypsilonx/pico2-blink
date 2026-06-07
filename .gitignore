@@ -1,2 +1,11 @@
 /target
 .cargo/picotool/
+
+# Editor
+.vscode/
+*.swp
+*~
+
+# OS
+Thumbs.db
+.DS_Store

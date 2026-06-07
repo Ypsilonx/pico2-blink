@@ -1,6 +1,12 @@
 # pico2-blink
 
-Blikání vestavěnou LED na **Raspberry Pi Pico 2 (RP2350)** napsané v Rustu s embassy frameworkem.
+![Rust](https://img.shields.io/badge/language-Rust-orange?logo=rust)
+![Target](https://img.shields.io/badge/target-RP2350%20%28Pico%202%29-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+Blikání vestavěnou LED na **Raspberry Pi Pico 2 (RP2350)** napsané v Rustu s [Embassy](https://embassy.dev) async frameworkem.
+
+Slouží zároveň jako **šablona** pro další Pico 2 projekty – `memory.x`, `build.rs` a `.cargo/config.toml` jsou předpřipraveny a funkční.
 
 ## Požadavky
 
@@ -8,7 +14,9 @@ Blikání vestavěnou LED na **Raspberry Pi Pico 2 (RP2350)** napsané v Rustu s
   ```powershell
   rustup target add thumbv8m.main-none-eabihf
   ```
-- `picotool.exe` je přiložen v `.cargo/picotool/`
+- **picotool** – stáhni z [github.com/raspberrypi/picotool/releases](https://github.com/raspberrypi/picotool/releases)
+  a umísti `picotool.exe` (+ jeho soubory) do `.cargo/picotool/`
+  (tato složka je v `.gitignore` – binárky se necommitují)
 
 ## Build a nahrání
 
@@ -27,8 +35,9 @@ build.rs          přidá memory.x do linker search path
 src/main.rs       hlavní kód – blikání PIN_25 co 500 ms
 .cargo/
   config.toml     target, linker flagy, runner (flash.bat)
-  picotool/       picotool.exe pro konverzi a nahrání
+  picotool/       ← sem vlož picotool.exe (není v gitu, viz .gitignore)
 flash.bat         převede ELF → UF2 a nahraje přes picotool
+LICENSE           MIT
 ```
 
 ---
